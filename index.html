@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Portafolio Fotográfico</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background: #111;
+  color: white;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 30px;
+  background: rgba(0,0,0,0.9);
+}
+
+header h1 {
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* GALERÍA */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-auto-rows: 200px;
+  gap: 12px;
+  padding: 12px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: 0.4s;
+  border-radius: 10px;
+}
+
+.galeria img:hover {
+  transform: scale(1.07);
+  opacity: 0.85;
+}
+
+.vertical { grid-row: span 2; }
+.horizontal { grid-column: span 2; }
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 10px;
+}
+
+.lightbox span {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #000;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer a {
+  color: #aed9df;
+  text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Mi Portafolio</h2>
+</header>
+
+<section class="galeria">
+
+  <!-- MUCHAS MÁS FOTOS -->
+  <img src="https://drive.google.com/file/d/1jjaJXqxEwf4-ZEld2tF63-4nTbBnqTxP/view?usp=drive_link" class="vertical">
+  <img src="Assets/2.JPG" class="horizontal">
+  <img src="Assets/3.JPG">
+  <img src="Assets/4.JPG" class="vertical">
+  <img src="Assets/5.JPG" class="horizontal">
+  <img src="Assets/6.jpg">
+  <img src="Assets/7.jpg" class="vertical">
+  <img src="Assets/8.JPG" class="horizontal">
+  <img src="Assets/9.JPG">
+  <img src="Assets/10.JPG" class="vertical">
+  <img src="Assets/11.JPG" class="horizontal">
+  <img src="Assets/12.jpg">
+  <img src="Assets/13.JPG" class="vertical">
+  <img src="Assets/14.JPG" class="horizontal">
+  <img src="Assets/15.JPG">
+  <img src="Assets/16.jpg" class="vertical">
+  <img src="Assets/17.jpg" class="horizontal">
+  <img src="Assets/18.jpg">
+  <img src="Assets/19.jpg" class="vertical">
+  <img src="Assets/20.jpg" class="horizontal">
+  <img src="Assets/21.jpg">
+  <img src="Assets/22.JPG" class="vertical">
+  <img src="Assets/23.JPG" class="horizontal">
+  <img src="Assets/24.JPG">
+
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span onclick="cerrarLightbox()">&times;</span>
+  <img id="imgGrande">
+</div>
+
+<footer>
+  <p>Contacto</p>
+  <p>Email: estefaniaguanin12.g@gmail.com</p>
+  <p>© 2026 - Estefania Guanin | Fotografía</p>
+</footer>
+
+<script>
+const imagenes = document.querySelectorAll('.galeria img');
+const lightbox = document.getElementById('lightbox');
+const imgGrande = document.getElementById('imgGrande');
+
+imagenes.forEach(img => {
+  img.addEventListener('click', () => {
+    lightbox.style.display = 'flex';
+    imgGrande.src = img.src;
+  });
+});
+
+function cerrarLightbox() {
+  lightbox.style.display = 'none';
+}
+</script>
+
+</body>
+</html>
